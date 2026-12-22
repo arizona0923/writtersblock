@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A Monday and Thursday writing practice: one deep question, one constraint, one sitting.">
+  <meta name="theme-color" content="#E4E5DD" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141512" media="(prefers-color-scheme: dark)">
+  <title>Two Days a Week · a writing practice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the prompt</a>
+
+  <div class="wrap">
+    <header class="masthead">
+      <p class="title">Two Days a&nbsp;Week</p>
+      <p class="mono today" id="today"></p>
+    </header>
+    <p class="creed">The goal isn't an essay. The goal is that <b>you are a person who writes on Mondays and Thursdays.</b></p>
+
+    <!-- Messages for you: storage problems, "saved", "copied". Screen readers hear these too. -->
+    <p class="notice is-warning" id="warning" role="alert"></p>
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+    <!-- Reads each new prompt aloud once for screen readers. -->
+    <p class="visually-hidden" id="announcer" aria-live="polite"></p>
+
+    <main id="main">
+      <!-- ============ THE CARD: today's prompt and rules ============ -->
+      <section class="card" id="card" aria-labelledby="prompt">
+        <p class="mono deck" id="deck">Ready when you are</p>
+
+        <h1 class="printed" id="prompt">
+          <!-- The pink "misprint" copy is decoration, so screen readers skip it. -->
+          <span class="ink" id="promptText">Pull a prompt.</span>
+          <span class="off" id="promptOff" aria-hidden="true">Pull a prompt.</span>
+        </h1>
+
+        <p class="song-link" id="songLinkRow" hidden>
+          <a id="songLink" target="_blank" rel="noopener">Play it on Spotify</a>
+        </p>
+
+        <div class="deeper" id="deeperBox" hidden>
+          <p class="mono label">Go deeper</p>
+          <p id="deeperText"></p>
+        </div>
+
+        <dl class="rules" id="rules" hidden>
+          <div class="rule" id="formRow">
+            <dt class="mono">Form</dt>
+            <dd id="formText"></dd>
+            <dd><button type="button" class="small" id="swapForm" aria-label="Swap the form">Swap</button></dd>
+          </div>
+          <div class="rule" id="lensRow">
+            <dt class="mono">Lens</dt>
+            <dd id="lensText"></dd>
+            <dd><button type="button" class="small" id="swapLens" aria-label="Swap the lens">Swap</button></dd>
+          </div>
+          <div class="rule">
+            <dt class="mono">Sitting</dt>
+            <dd id="sittingText"></dd>
+          </div>
+        </dl>
+
+        <fieldset class="sittings" id="sittingPicker">
+          <legend class="mono">How long do you have?</legend>
+          <label><input type="radio" name="sitting" value="short"> 15 min</label>
+          <label><input type="radio" name="sitting" value="standard"> 25 min</label>
+          <label><input type="radio" name="sitting" value="long"> 40 min</label>
+        </fieldset>
+
+        <div class="row" id="cardButtons">
+          <button type="button" class="go" id="pull">Pull a prompt</button>
+          <button type="button" id="pullMusic">Music prompt</button>
+          <button type="button" id="start" disabled>Start writing</button>
+          <button type="button" class="quiet" id="skip" disabled>Skip for now</button>
+          <button type="button" class="quiet" id="showDeeper" disabled>Go deeper</button>
+        </div>
+      </section>
+
+      <!-- ============ THE DESK: where you write ============ -->
+      <section class="desk" id="desk" hidden aria-label="Writing">
+        <label for="pad" class="visually-hidden">Your draft</label>
+        <textarea id="pad" placeholder="Start in the middle. You can fix the opening later." spellcheck="true"></textarea>
+
+        <div class="toolbar" id="toolbar">
+          <div class="meter">
+            <span class="mono" id="clock">00:00</span>
+            <span class="mono" id="wordCount">0 / 300 words</span>
+          </div>
+          <progress id="progress" max="300" value="0" aria-label="Words toward the goal"></progress>
+          <div class="row">
+            <button type="button" class="go" id="save">Save entry</button>
+            <button type="button" class="quiet" id="copy">Copy for Substack</button>
+            <button type="button" class="quiet" id="close">Close</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ THE LEDGER: what you've written ============ -->
+      <section class="ledger" id="ledger" aria-labelledby="ledgerTitle">
+        <h2 class="mono" id="ledgerTitle" tabindex="-1">The ledger</h2>
+        <ul class="stats">
+          <li><b id="statEntries">0</b> <span class="mono">entries</span></li>
+          <li><b id="statWords">0</b> <span class="mono">words</span></li>
+          <li><b id="statStreak">0</b> <span class="mono">week streak</span></li>
+          <li><b id="statWeek">0 of 2</b> <span class="mono">this week</span></li>
+        </ul>
+        <ul class="entries" id="entries"></ul>
+        <p class="empty" id="empty">Nothing yet. The first entry is the only hard one.</p>
+
+        <div class="row">
+          <button type="button" class="quiet" id="export">Export backup</button>
+          <button type="button" class="quiet" id="importBtn">Import backup</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+        <div class="spotify-row">
+          <p class="mono" id="spotifyStatus">Spotify</p>
+          <button type="button" class="quiet" id="spotifyButton" hidden>Connect Spotify</button>
+        </div>
+        <p class="note">Saved in this browser only. Export a backup now and then; clearing your browser data erases it.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Order matters: each file uses the ones above it. -->
+  <script src="config.js"></script>
+  <script src="prompts.js"></script>
+  <script src="logic.js"></script>
+  <script src="storage.js"></script>
+  <script src="spotify.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

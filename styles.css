@@ -1,0 +1,239 @@
+/*
+  styles.css
+
+  Colors live in variables so dark mode only has to swap the values.
+  Every text color here passes WCAG AA contrast (4.5:1) on its background.
+  Bright pink is decoration only; pink TEXT uses the darker --pink-text.
+*/
+:root {
+  --paper: #E4E5DD;
+  --paper-2: #DCDDD3;
+  --ink: #191A16;
+  --muted: #575B52;        /* was #6E7268, which failed contrast */
+  --blue: #14259B;
+  --on-blue: #E4E5DD;
+  --pink: #FF48B0;         /* decoration only: misprint, underline, finished bar */
+  --pink-text: #B3006B;    /* pink you can read */
+  --rule: rgba(25, 26, 22, .18);
+  --focus: #B3006B;
+  --blend: multiply;
+
+  --serif: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --tap: 44px;             /* minimum height of anything you tap */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141512;
+    --paper-2: #1C1D19;
+    --ink: #E8E9E1;
+    --muted: #A9ADA2;
+    --blue: #9AA8FF;
+    --on-blue: #141512;
+    --pink-text: #FF8BCB;
+    --rule: rgba(232, 233, 225, .2);
+    --focus: #FF8BCB;
+    --blend: screen;
+  }
+}
+
+* { box-sizing: border-box; }
+/* Make the hidden attribute win even over elements we gave display: grid or flex. */
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 720px; margin: 0 auto;
+  padding: 24px max(20px, env(safe-area-inset-right)) 96px max(20px, env(safe-area-inset-left));
+}
+
+/* Text that only screen readers should hear. */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 12px; top: 12px; background: var(--paper); padding: 8px 12px; z-index: 10; }
+
+/* One focus style for everything you can reach with the keyboard. */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* ---------- masthead ---------- */
+.masthead {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px;
+  border-bottom: 2px solid var(--ink); padding-bottom: 8px;
+}
+.masthead p { margin: 0; }
+.title { font-family: var(--sans); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+.today { color: var(--muted); }
+.today.is-today { color: var(--blue); }
+.creed { font-style: italic; color: var(--muted); font-size: 16px; margin: 10px 0 22px; }
+.creed b { font-style: normal; color: var(--ink); border-bottom: 2px solid var(--pink); }
+
+.notice {
+  border-left: 3px solid var(--blue); padding: 8px 12px; margin: 0 0 18px;
+  background: var(--paper-2); font-size: 16px;
+}
+.notice.is-warning { border-color: var(--pink-text); }
+.notice:empty { display: none; }  /* stays in the page so screen readers catch every message */
+
+/* ---------- card ---------- */
+.card { background: var(--paper-2); border: 1.5px solid var(--ink); padding: 22px 20px 20px; }
+.deck { color: var(--pink-text); margin: 0 0 14px; }
+.deck span { color: var(--muted); }
+
+/* The signature look: the prompt printed twice, slightly out of register. */
+.printed {
+  position: relative; margin: 0 0 18px;
+  font-family: var(--sans); font-weight: 700;
+  font-size: clamp(26px, 7vw, 40px); line-height: 1.08; letter-spacing: -.02em;
+}
+.printed .ink { position: relative; z-index: 2; display: block; }
+.printed .off {
+  position: absolute; inset: 0; z-index: 1; display: block;
+  color: var(--pink); transform: translate(3px, 3px); mix-blend-mode: var(--blend); opacity: .85;
+}
+.printed.is-new { animation: arrive .22s ease-out; }
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.song-link { margin: -6px 0 16px; font-size: 16px; }
+.song-link a { color: var(--blue); }
+.spotify-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+.spotify-row p { margin: 0; color: var(--muted); }
+
+.deeper { border-left: 3px solid var(--pink); padding: 2px 0 2px 14px; margin: 0 0 18px; }
+.deeper p { margin: 0; }
+.deeper .label { color: var(--pink-text); margin-bottom: 4px; }
+
+.rules { border-top: 1px solid var(--rule); padding-top: 14px; margin: 0 0 18px; display: grid; gap: 10px; }
+.rule { display: grid; grid-template-columns: 70px 1fr auto; gap: 12px; align-items: baseline; }
+.rule dt { color: var(--blue); }
+.rule dd { margin: 0; font-size: 16.5px; }
+@media (max-width: 480px) {
+  .rule { grid-template-columns: 1fr auto; gap: 2px 12px; }
+  .rule dt { grid-column: 1 / -1; }
+}
+
+.sittings { border: 0; padding: 0; margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sittings legend { color: var(--muted); padding: 0; margin-bottom: 8px; }
+.sittings label {
+  display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap);
+  padding: 0 14px; border: 1.5px solid var(--rule); cursor: pointer; font-size: 16px;
+}
+.sittings label:has(input:checked) { border-color: var(--ink); background: var(--paper); }
+.sittings input { accent-color: var(--blue); }
+
+/* ---------- buttons ---------- */
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+button {
+  min-height: var(--tap); padding: 0 16px;
+  font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink); background: transparent; border: 1.5px solid var(--ink); cursor: pointer;
+}
+button.go { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+button.quiet { border-color: var(--rule); }
+button.small { min-height: 36px; padding: 0 10px; font-size: 12px; border-color: var(--rule); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:active:not(:disabled) { transform: translate(1px, 1px); }
+
+/* Hover styles only on devices that really hover, so they don't stick after a tap on phones. */
+@media (hover: hover) {
+  button:hover:not(:disabled) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  button.go:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); }
+}
+
+/* ---------- desk ---------- */
+.desk { margin-top: 22px; }
+textarea {
+  width: 100%; min-height: 50vh; resize: vertical;
+  font-family: var(--serif); font-size: 18px; line-height: 1.7; color: var(--ink);
+  background: transparent; border: 0; border-top: 1.5px solid var(--ink); padding: 18px 4px;
+}
+textarea:focus-visible { outline: 2px dashed var(--rule); outline-offset: 4px; }
+textarea::placeholder { color: var(--muted); font-style: italic; }
+
+.toolbar { border-top: 1.5px solid var(--ink); padding-top: 10px; background: var(--paper); }
+.toolbar .row { margin-top: 10px; }
+.meter { display: flex; justify-content: space-between; gap: 10px; }
+.meter .is-over { color: var(--pink-text); }
+
+progress {
+  width: 100%; height: 6px; margin-top: 8px; display: block; border: 0;
+  appearance: none; -webkit-appearance: none; background: var(--rule);
+}
+progress::-webkit-progress-bar { background: var(--rule); }
+progress::-webkit-progress-value { background: var(--blue); }
+progress::-moz-progress-bar { background: var(--blue); }
+
+/* While writing, the card shrinks to just the prompt and its rules. */
+body.is-writing #sittingPicker,
+body.is-writing #cardButtons,
+body.is-writing .rule button,
+body.is-writing #ledger { display: none; }
+body.is-writing .card { padding: 16px; }
+body.is-writing .printed { font-size: clamp(22px, 5.5vw, 30px); }
+
+/* On phones the toolbar is pinned to the bottom of the screen. app.js sets --keyboard
+   to the height of the on-screen keyboard, so Save sits just above it. */
+@media (max-width: 700px) {
+  body.is-writing .desk { padding-bottom: 150px; }
+  body.is-writing .toolbar {
+    position: fixed; left: 0; right: 0; bottom: var(--keyboard, 0px); z-index: 5;
+    padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  body.is-writing .toolbar .row { flex-wrap: nowrap; }
+  body.is-writing .toolbar button { flex: 1; padding: 0 8px; }
+}
+
+/* ---------- ledger ---------- */
+.ledger { margin-top: 48px; border-top: 2px solid var(--ink); padding-top: 12px; }
+.ledger h2 { color: var(--blue); margin: 0; font-weight: 600; }
+
+.stats { list-style: none; padding: 0; margin: 14px 0 20px; display: flex; flex-wrap: wrap; gap: 24px; }
+.stats b { display: block; font-family: var(--sans); font-weight: 800; font-size: 30px; line-height: 1; }
+.stats span { color: var(--muted); }
+
+.entries { list-style: none; padding: 0; margin: 0; }
+.entries li { border-top: 1px solid var(--rule); }
+.entry-toggle {
+  width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+  padding: 12px 0; border: 0; text-align: left; text-transform: none; letter-spacing: 0;
+  font-family: var(--serif); font-size: 16.5px;
+}
+.entry-toggle .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+@media (hover: hover) {
+  .entry-toggle:hover:not(:disabled) { background: transparent; color: var(--blue); }
+}
+.entry-body { border-left: 2px solid var(--pink); padding: 4px 0 12px 16px; margin: 0 0 12px; }
+.entry-body .constraints { color: var(--muted); font-size: 15px; margin: 0 0 10px; }
+.entry-body .text { white-space: pre-wrap; margin: 0; }
+.entry-body .row { margin-top: 12px; }
+
+.empty, .note { color: var(--muted); font-style: italic; }
+.note { font-size: 15px; margin-top: 18px; }
+
+/* Respect "reduce motion" for the CSS animation AND anything else that moves. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
